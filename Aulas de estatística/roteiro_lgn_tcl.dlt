@@ -1,0 +1,409 @@
+<document lang="pt-BR" type="presentation" theme-accent="green">
+  <title>Lei dos Grandes Números e TCL · Roteiro do professor</title>
+  <import src="packs/rolar"/>
+  <progress/>
+  <rolar/>
+
+  <cover>
+    <title>Roteiro do professor</title>
+    <subtitle>Lei dos Grandes Números e Teorema Central do Limite · duas aulas seguidas de 2 horas, no mesmo dia</subtitle>
+    <author>Theo Ambrosio</author>
+    <affiliation>Projeto Axioma · IMPA Tech</affiliation>
+  </cover>
+
+  <slide id="r-uso">
+    <title>Como usar</title>
+    <list>
+      <item>Avance (toque em ›, deslize ou seta) para revelar cada passo deste roteiro.</item>
+      <item>Os quadros verdes <b>Telão</b> dizem quando avançar os slides interativos no computador e o que fazer neles.</item>
+      <item>Nos quadros <b>Pense 5 min</b>, a solução começa fechada: toque em “Ver solução”.</item>
+    </list>
+    <table numbered="false">
+      <header><column>Aula 1 (120 min)</column><column>Aula 2 (120 min)</column></header>
+      <row><column>Motivação · 15</column><column>Retomada · 5</column></row>
+      <row><column>Relembrar · 20</column><column>O teorema · 25</column></row>
+      <row><column>Pense · 5</column><column>Pense · 5</column></row>
+      <row><column>Média e LGN · 35</column><column>Ideia da prova · 35</column></row>
+      <row><column>Pense · 5</column><column>Aplicações · 35</column></row>
+      <row><column>Curva normal · 25</column><column>Pense · 5</column></row>
+      <row><column>Pense · 5 · Fechamento · 10</column><column>Fechamento · 10</column></row>
+    </table>
+  </slide>
+
+  <!-- ============================ AULA 1 ============================ -->
+  <section id="r-aula1">
+    <title>Aula 1 · A média e a curva normal</title>
+
+    <slide id="r-motivacao">
+      <title>Motivação · 15 min</title>
+      <box color="#1d4f91" reveal="true"><title>Pergunte</title>
+        “Antes de uma eleição, um instituto entrevista umas 2.500 pessoas e diz: margem de erro
+        de 2 pontos, com 95% de confiança. O Brasil tem mais de 150 milhões de eleitores.
+        Como 2.500 pessoas podem dizer alguma coisa sobre 150 milhões?”
+        Deixe discutirem uns 2 minutos e anote as respostas num canto do quadro.
+      </box>
+      <box color="#5f6f66" reveal="true"><title>Fale</title>
+        “Tem duas perguntas aí. Por que a média de uma amostra fica perto da verdade? Isso é a
+        Lei dos Grandes Números, agora. De onde vêm os 2 pontos e os 95%? Isso é o Teorema
+        Central do Limite, depois do intervalo.”
+      </box>
+      <box color="#2f6b50" reveal="true"><title>Telão · slide 3 · Somas de dados</title>
+        Mostre $n=1$ (plano), $n=2$ (o triângulo da soma de dois dados), $n=5$ e $n=30$.
+        Pergunte: “O dado é plano. De onde saiu esse sino?”
+      </box>
+      <box color="#2f6b50" reveal="true"><title>Telão · slide 4 · Um dado viciado nas pontas</title>
+        Repita $n=1,2,5,30$: o formato de U também vira sino.
+        “Agora a gente constrói as ferramentas. Depois do intervalo a gente vê por que isso acontece sempre.”
+      </box>
+    </slide>
+
+    <slide id="r-relembrar">
+      <title>Relembrar · 20 min</title>
+      <box color="#b8860b" reveal="true"><title>Quadro</title>
+        <list>
+          <item>$X,Y$ independentes: $P(X=x,Y=y)=P(X=x)P(Y=y)$ para todos $x,y$.</item>
+          <item>Linearidade: $\mathbb E[aX+bY]=a\mathbb E[X]+b\mathbb E[Y]$, sem precisar de independência (a prova discreta usa a probabilidade total).</item>
+          <item>Se $X,Y$ são independentes, $\mathbb E[XY]=\mathbb E[X]\,\mathbb E[Y]$.</item>
+        </list>
+        Pergunte: “Qual dessas usa independência e qual não usa?”
+      </box>
+      <proposition id="r-var" numbered="false" reveal="true">
+        <title>Variância</title>
+        <list marker="a">
+          <item>$\mathrm{Var}(X)=\mathbb E[X^2]-(\mathbb E[X])^2$. Expanda $(X-\mu)^2$ e use linearidade.</item>
+          <item>$\mathrm{Var}(aX+b)=a^2\,\mathrm{Var}(X)$. O $b$ desloca, o $a$ estica.</item>
+          <item>Se $X,Y$ são independentes, $\mathrm{Var}(X+Y)=\mathrm{Var}(X)+\mathrm{Var}(Y)$: o termo cruzado é $2(\mathbb E[XY]-\mathbb E[X]\mathbb E[Y])=0$.</item>
+        </list>
+      </proposition>
+      <box color="#a13e1a" reveal="true"><title>Exemplo</title>
+        $X\sim\mathrm{Bin}(n,p)$ é soma de $n$ Bernoullis independentes, cada uma com média $p$ e
+        variância $p(1-p)$. Logo $\mathbb E[X]=np$ e $\mathrm{Var}(X)=np(1-p)$, em uma linha.
+      </box>
+      <exercise numbered="false" reveal="true">
+        <title>Pergunte: o dado, que vai aparecer o tempo todo</title>
+        Calcule a média e a variância de um dado honesto. Deixe os números no quadro.
+        <solution collapsible="true" collapsed="true">$\mu=3{,}5$; $\mathbb E[X^2]=\frac{91}{6}$; $\sigma^2=\frac{91}{6}-\frac{49}{4}=\frac{35}{12}\approx2{,}92$; $\sigma\approx1{,}71$.</solution>
+      </exercise>
+    </slide>
+
+    <slide id="r-pense1">
+      <title>Pense 5 min · variância de diferença</title>
+      <exercise numbered="false" reveal="true">
+        <title>Exercício rápido</title>
+        Sejam $X$ e $Y$ independentes, com a mesma variância $\sigma^2$.
+        <list marker="a">
+          <item>Quanto vale $\mathrm{Var}(X-Y)$?</item>
+          <item>Compare $\mathrm{Var}(2X)$ com $\mathrm{Var}(X+Y)$. Por que são diferentes?</item>
+        </list>
+        <solution collapsible="true" collapsed="true">(a) $\mathrm{Var}(X-Y)=\mathrm{Var}(X)+(-1)^2\mathrm{Var}(Y)=2\sigma^2$: variância não subtrai.
+        (b) $\mathrm{Var}(2X)=4\sigma^2$, mas $\mathrm{Var}(X+Y)=2\sigma^2$. Cópias independentes compensam umas às outras; é isso que estabiliza a média.</solution>
+      </exercise>
+      <box color="#2f6b50" reveal="true"><title>Telão · slide 5 · Dois dados contra um dado dobrado</title>
+        Depois da correção, toque em “Mostrar 2X”: a soma de dois dados se concentra no meio,
+        o dado dobrado se espalha. As variâncias aparecem ao lado.
+      </box>
+    </slide>
+
+    <slide id="r-lgn1">
+      <title>Média e LGN · 35 min (1/3)</title>
+      <box color="#b8860b" reveal="true"><title>Quadro (não apague: volta na aula 2)</title>
+        $X_1,\dots,X_n$ independentes e identicamente distribuídas, com $\mathbb E[X_i]=\mu$ e
+        $\mathrm{Var}(X_i)=\sigma^2$. Defina $S_n=X_1+\dots+X_n$ e $\bar X_n=S_n/n$.
+      </box>
+      <proposition id="r-media" numbered="false" reveal="true">
+        $$\mathbb E[S_n]=n\mu,\quad \mathrm{Var}(S_n)=n\sigma^2,\quad \mathbb E[\bar X_n]=\mu,\quad \mathrm{Var}(\bar X_n)=\frac{\sigma^2}{n}.$$
+      </proposition>
+      <box color="#5f6f66" reveal="true"><title>Fale</title>
+        “O desvio-padrão da soma cresce como $\sqrt n$, não como $n$. Guardem isso: é o $\sqrt n$ do teorema.”
+      </box>
+      <theorem id="r-markov" numbered="false" reveal="true">
+        <title>Desigualdade de Markov</title>
+        Se $X\ge0$ e $a>0$, então $P(X\ge a)\le \mathbb E[X]/a$.
+      </theorem>
+      <box color="#57399a" reveal="true"><title>Esboço da prova</title>
+        $$\mathbb E[X]=\sum_x x\,P(X=x)\ \ge\ \sum_{x\ge a}x\,P(X=x)\ \ge\ a\sum_{x\ge a}P(X=x)=a\,P(X\ge a).$$
+      </box>
+    </slide>
+
+    <slide id="r-lgn2">
+      <title>Média e LGN · 35 min (2/3)</title>
+      <theorem id="r-cheb" numbered="false" reveal="true">
+        <title>Desigualdade de Chebyshev</title>
+        $$P(|X-\mu|\ge\varepsilon)\le\frac{\sigma^2}{\varepsilon^2}.$$
+      </theorem>
+      <box color="#57399a" reveal="true"><title>Esboço da prova</title>
+        Aplique Markov a $(X-\mu)^2\ge0$ com $a=\varepsilon^2$.
+      </box>
+      <theorem id="r-lgn" numbered="false" reveal="true">
+        <title>Lei Fraca dos Grandes Números</title>
+        Para todo $\varepsilon>0$,
+        $$P\big(|\bar X_n-\mu|\ge\varepsilon\big)\le\frac{\sigma^2}{n\varepsilon^2}\xrightarrow[n\to\infty]{}0.$$
+      </theorem>
+      <box color="#57399a" reveal="true"><title>Esboço da prova</title>
+        Chebyshev aplicado a $\bar X_n$, que tem média $\mu$ e variância $\sigma^2/n$.
+      </box>
+    </slide>
+
+    <slide id="r-lgn3">
+      <title>Média e LGN · 35 min (3/3)</title>
+      <box color="#a13e1a" reveal="true"><title>Exemplo: 100 dados</title>
+        Com $\mu=3{,}5$, $\sigma^2=35/12$, $n=100$ e $\varepsilon=0{,}5$:
+        $$P\big(|\bar X-3{,}5|\ge0{,}5\big)\le\frac{35/12}{100\cdot0{,}25}\approx0{,}117.$$
+        “A média de 100 dados passa de 4 ou fica abaixo de 3 com no máximo 12% de chance.”
+      </box>
+      <box color="#2f6b50" reveal="true"><title>Telão · slide 6 · A média se estabiliza</title>
+        Ligue “20 sequências” e toque em “Animar até 1000”. Todas as linhas vão para 3,5.
+        A linha tracejada é a cota de Chebyshev, larga. A faixa amarela, bem mais estreita,
+        é o que o TCL vai dar na aula 2.
+      </box>
+      <box color="#5f6f66" reveal="true"><title>Fale</title>
+        “A LGN diz para onde a média vai. Mas como ela balança em volta de $\mu$ no caminho?
+        Chebyshev só dá uma cota grosseira. Para a forma exata, precisamos de uma curva nova.”
+      </box>
+    </slide>
+
+    <slide id="r-pense2">
+      <title>Pense 5 min · Chebyshev é pessimista</title>
+      <exercise numbered="false" reveal="true">
+        <title>Exercício rápido</title>
+        Quantos lançamentos de dado Chebyshev exige para garantir
+        $P\big(|\bar X_n-3{,}5|\ge0{,}1\big)\le5\%$?
+        <solution collapsible="true" collapsed="true">$\dfrac{35/12}{n\cdot0{,}01}\le0{,}05\iff n\ge5834$. Na aula 2, o TCL vai mostrar que cerca de 1.121 já bastam.</solution>
+      </exercise>
+    </slide>
+
+    <slide id="r-normal1">
+      <title>Curva normal · 25 min (1/2)</title>
+      <definition id="r-phi" numbered="false" reveal="true">
+        <title>Normal padrão</title>
+        $Z$ tem densidade $\varphi(z)=\dfrac{1}{\sqrt{2\pi}}e^{-z^2/2}$ e CDF $\Phi(z)=\displaystyle\int_{-\infty}^{z}\varphi(t)\,dt$.
+        Admita que $\int_{-\infty}^{\infty}\varphi=1$ (a prova usa coordenadas polares).
+      </definition>
+      <box color="#57399a" reveal="true"><title>Argumento: por que $\mathbb E[Z]=0$</title>
+        <list>
+          <item>$\varphi(-z)=\varphi(z)$, então $g(z)=z\varphi(z)$ é ímpar: $g(-z)=-g(z)$.</item>
+          <item>Trocando $z$ por $-z$, $\int_{-\infty}^{0}z\varphi(z)\,dz=-\int_{0}^{\infty}z\varphi(z)\,dz$, e as duas metades se cancelam.</item>
+          <item>Só pode cancelar porque cada metade é finita: $\int_0^\infty z\varphi(z)\,dz=\frac{1}{\sqrt{2\pi}}\big[-e^{-z^2/2}\big]_0^\infty=\frac{1}{\sqrt{2\pi}}$.</item>
+        </list>
+        Admita $\mathrm{Var}(Z)=1$ (integração por partes).
+      </box>
+      <box color="#2f6b50" reveal="true"><title>Telão · slide 7 · A curva normal</title>
+        Toque em “Mostrar z·φ(z)”: as áreas positiva e negativa aparecem iguais.
+      </box>
+    </slide>
+
+    <slide id="r-normal2">
+      <title>Curva normal · 25 min (2/2)</title>
+      <box color="#b8860b" reveal="true"><title>Quadro</title>
+        <list>
+          <item>$X\sim N(\mu,\sigma^2)$ quer dizer $X=\mu+\sigma Z$; pelos fatos de variância, $\mathbb E[X]=\mu$ e $\mathrm{Var}(X)=\sigma^2$.</item>
+          <item>Padronizar: $Z=(X-\mu)/\sigma$.</item>
+          <item>Regra 68–95–99,7: $P(|Z|\le1)\approx68\%$, $P(|Z|\le2)\approx95\%$, $P(|Z|\le3)\approx99{,}7\%$.</item>
+        </list>
+      </box>
+      <box color="#2f6b50" reveal="true"><title>Telão · slide 7 · A curva normal</title>
+        Desligue z·φ(z) e use os botões 1, 2 e 3 para mostrar a regra. Ligue com a figura das alturas nas notas (seção 1.5).
+      </box>
+    </slide>
+
+    <slide id="r-pense3">
+      <title>Pense 5 min · alturas</title>
+      <exercise numbered="false" reveal="true">
+        <title>Exercício rápido</title>
+        Suponha que as alturas de uma população sigam $N(170,\,10^2)$, em centímetros (modelo hipotético).
+        <list marker="a">
+          <item>Que fração passa de 1,90 m?</item>
+          <item>Que fração fica entre 1,60 m e 1,80 m?</item>
+        </list>
+        <solution collapsible="true" collapsed="true">(a) $z=2$: cerca de $(1-0{,}95)/2\approx2{,}5\%$ pela regra; $2{,}3\%$ pela tabela. (b) $z$ entre $-1$ e $1$: cerca de $68\%$.</solution>
+      </exercise>
+    </slide>
+
+    <slide id="r-fecha1">
+      <title>Fechamento da aula 1 · 10 min</title>
+      <box color="#b8860b" reveal="true"><title>Quadro</title>
+        <list>
+          <item>A média $\bar X_n$ vai para $\mu$ (LGN).</item>
+          <item>O tamanho da flutuação é $\sigma/\sqrt n$.</item>
+          <item>A normal tem média 0 e variância 1, e toda $N(\mu,\sigma^2)$ é $\mu+\sigma Z$.</item>
+        </list>
+      </box>
+      <box color="#5f6f66" reveal="true"><title>Fale</title>
+        “Depois do intervalo: por que a flutuação da média tem sempre o formato dessa curva, e de
+        onde vêm os 2 pontos da pesquisa.” Não apague o quadro: ele é a retomada da aula 2.
+      </box>
+    </slide>
+  </section>
+
+  <!-- ============================ AULA 2 ============================ -->
+  <section id="r-aula2">
+    <title>Aula 2 · O Teorema Central do Limite</title>
+
+    <slide id="r-retomada">
+      <title>Retomada · 5 min</title>
+      <box color="#b8860b" reveal="true"><title>Quadro (ainda está lá da aula 1)</title>
+        Aponte, sem reescrever: setup ($X_i$ iid, $\mu$, $\sigma^2$, $S_n$, $\bar X_n$), $\mathrm{Var}(\bar X_n)=\sigma^2/n$,
+        a LGN e a padronização $\mu+\sigma Z$.
+      </box>
+      <box color="#1d4f91" reveal="true"><title>Pergunte</title>
+        “Antes do intervalo ficou uma pergunta: como 2.500 pessoas dizem algo sobre 150 milhões, com 2 pontos de margem e 95% de confiança? Agora a gente fecha isso.”
+      </box>
+    </slide>
+
+    <slide id="r-tcl1">
+      <title>O teorema · 25 min (1/2)</title>
+      <theorem id="r-tcl" numbered="false" reveal="true">
+        <title>Teorema Central do Limite</title>
+        Sejam $X_1,X_2,\dots$ independentes e identicamente distribuídas, com média $\mu$ e
+        variância $\sigma^2$, $0\lt\sigma^2\lt\infty$. Defina
+        $$Z_n=\frac{S_n-n\mu}{\sigma\sqrt n}=\frac{\sqrt n\,(\bar X_n-\mu)}{\sigma}.$$
+        Então $P(Z_n\le z)\to\Phi(z)$ para todo $z\in\mathbb R$.
+      </theorem>
+      <box color="#5f6f66" reveal="true"><title>Fale: por que esse $Z_n$</title>
+        “Estamos só padronizando a soma: $\mathbb E[Z_n]=0$ e $\mathrm{Var}(Z_n)=\frac{n\sigma^2}{\sigma^2n}=1$.”
+      </box>
+      <box color="#5f6f66" reveal="true"><title>Fale: LGN contra TCL</title>
+        “Dividir a flutuação por $n$ esmaga tudo até zero: é a LGN. Dividir por $\sqrt n$ deixa
+        a flutuação na escala certa: nem some, nem explode.”
+      </box>
+    </slide>
+
+    <slide id="r-tcl2">
+      <title>O teorema · 25 min (2/2)</title>
+      <box color="#2f6b50" reveal="true"><title>Telão · slide 9 · Qualquer distribuição vira sino</title>
+        Passe pelas quatro opções. O dado e o dado em U viram sino rápido. “Sim ou não” com
+        $p=0{,}1$ demora, porque é muito assimétrica. O tempo de espera é contínuo e assimétrico, e
+        também vira sino. Mostre $P(Z_n\le1)$ exata chegando perto de $\Phi(1)=0{,}8413$.
+        “O limite é sempre a mesma curva, qualquer que seja a distribuição de cada $X_i$.”
+      </box>
+      <box color="#2f6b50" reveal="true"><title>Telão · slide 10 · A binomial de De Moivre</title>
+        $\mathrm{Bin}(n,\tfrac12)$ padronizada para $n=1,4,10,30$. É o caso que De Moivre provou
+        em 1733. Desenhe dois ou três no quadro.
+      </box>
+    </slide>
+
+    <slide id="r-pense4">
+      <title>Pense 5 min · soma de 100 dados</title>
+      <exercise numbered="false" reveal="true">
+        <title>Exercício rápido</title>
+        Jogam-se 100 dados e $S$ é a soma.
+        <list marker="a">
+          <item>Calcule $\mathbb E[S]$ e o desvio-padrão de $S$.</item>
+          <item>Em que intervalo a soma fica com cerca de 95% de chance?</item>
+        </list>
+        <solution collapsible="true" collapsed="true">(a) $\mathbb E[S]=350$ e $\mathrm{DP}(S)=\sqrt{100\cdot35/12}\approx17{,}1$. (b) $350\pm2\cdot17{,}1$, de 316 a 384 aproximadamente.</solution>
+      </exercise>
+    </slide>
+
+    <slide id="r-prova1">
+      <title>Ideia da prova · 35 min (1/2)</title>
+      <box color="#57399a" reveal="true"><title>Função geradora de momentos</title>
+        <list>
+          <item><b>Definição.</b> $M_X(t)=\mathbb E[e^{tX}]$.</item>
+          <item><b>Fato 1.</b> Se $X,Y$ são independentes, $M_{X+Y}(t)=M_X(t)M_Y(t)$. Sai de $\mathbb E[XY]=\mathbb E[X]\mathbb E[Y]$, admitindo que funções de variáveis independentes são independentes.</item>
+          <item><b>Fato 2.</b> Para $Z\sim N(0,1)$, $M_Z(t)=e^{t^2/2}$.</item>
+          <item><b>Fato 3 (admitido).</b> Se $M_{Z_n}(t)\to M_Z(t)$ para $t$ perto de $0$, então as CDFs convergem.</item>
+        </list>
+      </box>
+      <exercise numbered="false" reveal="true">
+        <title>Pergunte: deixe eles provarem o Fato 2</title>
+        Escreva $tz-\frac{z^2}{2}$ como $-\frac{(z-t)^2}{2}+(\text{algo})$.
+        <solution collapsible="true" collapsed="true">$tz-\frac{z^2}{2}=-\frac{(z-t)^2}{2}+\frac{t^2}{2}$, então $M_Z(t)=e^{t^2/2}\int\frac{e^{-(z-t)^2/2}}{\sqrt{2\pi}}dz=e^{t^2/2}$: a integral que sobra é a da densidade $N(t,1)$.</solution>
+      </exercise>
+    </slide>
+
+    <slide id="r-prova2">
+      <title>Ideia da prova · 35 min (2/2)</title>
+      <box color="#57399a" reveal="true"><title>A conta</title>
+        Seja $Y_i=(X_i-\mu)/\sigma$, com $\mathbb E[Y_i]=0$ e $\mathbb E[Y_i^2]=1$, de modo que
+        $Z_n=(Y_1+\dots+Y_n)/\sqrt n$. Usando $e^x\approx1+x+\frac{x^2}{2}$,
+        $$M_Y(s)\approx1+\frac{s^2}{2},\qquad M_{Z_n}(t)=M_Y\!\Big(\frac{t}{\sqrt n}\Big)^{n}\approx\Big(1+\frac{t^2}{2n}\Big)^{n}\longrightarrow e^{t^2/2}.$$
+        “É o mesmo limite que define o número $e$.”
+      </box>
+      <box color="#2f6b50" reveal="true"><title>Telão · slide 11 · A função geradora</title>
+        Mova $n$ de 1 a 60: a curva da soma de dados encosta em $e^{t^2/2}$. Compare os números em $t=2$.
+      </box>
+      <box color="#5f6f66" reveal="true"><title>Fale: por que o formato não importa</title>
+        “Na expansão só sobreviveram a média, 0, e a variância, 1. O que distingue um dado de um
+        tempo de espera está nos termos seguintes, e eles somem quando $n$ cresce.”
+      </box>
+      <box type="warning" reveal="true"><title>Lacunas para declarar</title>
+        A função geradora precisa existir (por exemplo, $X_i$ limitadas); é preciso controlar o
+        erro da aproximação de $e^x$; o Fato 3 fica sem prova. Se o tempo apertar, pule este bloco.
+      </box>
+    </slide>
+
+    <slide id="r-apl1">
+      <title>Aplicações · 35 min (1/3)</title>
+      <box color="#b8860b" reveal="true"><title>Quadro: mini-tabela de $\Phi$</title>
+        <table numbered="false">
+          <header><column>$z$</column><column>1</column><column>1,52</column><column>1,73</column><column>1,96</column><column>2</column></header>
+          <row><column>$\Phi(z)$</column><column>0,841</column><column>0,936</column><column>0,958</column><column>0,975</column><column>0,977</column></row>
+        </table>
+      </box>
+      <box color="#a13e1a" reveal="true"><title>Exemplo: overbooking</title>
+        Um voo tem 180 lugares e a companhia vende 190 passagens. Cada passageiro aparece com
+        probabilidade 0,92, independentemente. O número $X$ que aparece é $\mathrm{Bin}(190;\,0{,}92)$,
+        com $\mu=174{,}8$ e $\sigma\approx3{,}74$. Como $X$ é inteiro, “181 ou mais” vira “acima de 180,5”:
+        $$P(X\ge181)\approx1-\Phi\Big(\frac{180{,}5-174{,}8}{3{,}74}\Big)=1-\Phi(1{,}52)\approx6{,}4\%.$$
+        O valor exato é 5,6%: a binomial com $p=0{,}92$ é um pouco assimétrica.
+      </box>
+      <box color="#2f6b50" reveal="true"><title>Telão · slide 12 · Overbooking</title>
+        Mova as passagens vendidas: “Quantas a companhia pode vender para o risco ficar abaixo de 1%?”
+      </box>
+    </slide>
+
+    <slide id="r-apl2">
+      <title>Aplicações · 35 min (2/3)</title>
+      <box color="#a13e1a" reveal="true"><title>Exemplo: a pesquisa eleitoral</title>
+        Cada entrevistado é uma Bernoulli. A proporção $\hat p=\bar X_n$ tem $\sigma^2=p(1-p)$, e pelo TCL
+        $$P\Big(|\hat p-p|\le1{,}96\sqrt{p(1-p)/n}\Big)\approx95\%.$$
+        Como $p(1-p)=\frac14-(p-\frac12)^2\le\frac14$, a margem é no máximo $0{,}98/\sqrt n$.
+        Com $n=2500$: $0{,}98/50\approx0{,}02$, isto é, <b>2 pontos</b>. Fechou a pergunta do começo da aula 1.
+      </box>
+      <box color="#2f6b50" reveal="true"><title>Telão · slide 13 · Cem pesquisas</title>
+        Use $n=100$, 400, 1000 e 2500. Em cada caso, cerca de 95 das 100 pesquisas contêm o valor real.
+      </box>
+      <box color="#5f6f66" reveal="true"><title>Fale</title>
+        “A margem não depende do tamanho da população, só de $n$, desde que a amostra seja
+        sorteada de verdade.” Com $n=2500$, Chebyshev daria cerca de ±4,5 pontos.
+      </box>
+    </slide>
+
+    <slide id="r-apl3">
+      <title>Aplicações · 35 min (3/3)</title>
+      <box color="#a13e1a" reveal="true"><title>Exemplo (opcional): soma de 100 dados, 380 ou mais?</title>
+        $$P(S\ge380)\approx1-\Phi\Big(\frac{379{,}5-350}{17{,}1}\Big)=1-\Phi(1{,}73)\approx4{,}2\%.$$
+        O valor exato também é 4,2%.
+      </box>
+      <box type="warning" reveal="true"><title>Quando o TCL não funciona</title>
+        <list>
+          <item><b>Sem independência:</b> pesquisa só com amigos; no overbooking, famílias viajam juntas.</item>
+          <item><b>Variância infinita:</b> a média de variáveis de Cauchy continua Cauchy, qualquer que seja $n$.</item>
+          <item><b>$n$ pequeno e distribuição muito assimétrica.</b> Regra prática para a binomial: $np\ge10$ e $n(1-p)\ge10$.</item>
+        </list>
+        Alturas parecem normais por serem soma de muitos efeitos pequenos: é uma heurística, não um teorema.
+      </box>
+    </slide>
+
+    <slide id="r-pense5">
+      <title>Pense 5 min · o preço da precisão</title>
+      <exercise numbered="false" reveal="true">
+        <title>Exercício rápido</title>
+        Quantas pessoas uma pesquisa precisa ouvir para ter margem de 3 pontos com 95% de confiança? E de 1 ponto?
+        <solution collapsible="true" collapsed="true">$n\ge(0{,}98/0{,}03)^2\approx1068$ e $n\ge(0{,}98/0{,}01)^2=9604$. Para dividir a margem por 3, é preciso 9 vezes mais gente.</solution>
+      </exercise>
+    </slide>
+
+    <slide id="r-fecha2">
+      <title>Fechamento · 10 min</title>
+      <box color="#b8860b" reveal="true"><title>Quadro</title>
+        “A Lei dos Grandes Números diz para onde a média vai. O Teorema Central do Limite diz como
+        ela balança no caminho: sempre em formato de sino, na escala $\sigma/\sqrt n$.”
+      </box>
+      <box color="#1d4f91" reveal="true"><title>Pergunte</title>
+        “O que foi mais surpreendente hoje?” Avise que a lista está no Classroom.
+      </box>
+    </slide>
+  </section>
+</document>

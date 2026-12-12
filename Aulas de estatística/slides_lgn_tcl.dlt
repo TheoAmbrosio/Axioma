@@ -1,0 +1,70 @@
+<document lang="pt-BR" type="presentation" theme-accent="green">
+  <title>Lei dos Grandes Números e TCL · Slides interativos</title>
+  <import src="packs/tcl"/>
+  <progress/>
+
+  <cover>
+    <title>Lei dos Grandes Números e Teorema Central do Limite</title>
+    <subtitle>Como 2.500 pessoas falam por 150 milhões?</subtitle>
+    <author>Theo Ambrosio</author>
+    <affiliation>Projeto Axioma · IMPA Tech</affiliation>
+  </cover>
+
+  <section id="aula1">
+    <title>Aula 1 · A média e a curva normal</title>
+
+    <slide id="s-somas">
+      <title>Somas de dados</title>
+      <tcl-sim dist="dado" n="1"/>
+    </slide>
+
+    <slide id="s-u">
+      <title>Um dado viciado nas pontas</title>
+      <tcl-sim dist="u" n="1"/>
+    </slide>
+
+    <slide id="s-dobro">
+      <title>Dois dados contra um dado dobrado</title>
+      <dobro-sim/>
+    </slide>
+
+    <slide id="s-lgn">
+      <title>A média se estabiliza</title>
+      <lgn-sim dist="dado"/>
+    </slide>
+
+    <slide id="s-normal">
+      <title>A curva normal</title>
+      <normal-sim k="1"/>
+    </slide>
+  </section>
+
+  <section id="aula2">
+    <title>Aula 2 · O Teorema Central do Limite</title>
+
+    <slide id="s-qualquer">
+      <title>Qualquer distribuição vira sino</title>
+      <tcl-sim dist="dado" n="1" escolher="true"/>
+    </slide>
+
+    <slide id="s-demoivre">
+      <title>A binomial de De Moivre</title>
+      <tcl-sim dist="bern" p="0.5" n="1"/>
+    </slide>
+
+    <slide id="s-mgf">
+      <title>A função geradora</title>
+      <mgf-sim/>
+    </slide>
+
+    <slide id="s-overbooking">
+      <title>Overbooking</title>
+      <binom-area lugares="180" p="0.92" vendidas="190"/>
+    </slide>
+
+    <slide id="s-pesquisa">
+      <title>Cem pesquisas</title>
+      <pesquisa-sim p="0.52"/>
+    </slide>
+  </section>
+</document>

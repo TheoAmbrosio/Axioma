@@ -1,0 +1,170 @@
+<document lang="pt-BR" type="article" theme-accent="blue">
+  <title>Projeto Axioma: Lista de Lei dos Grandes Números e TCL</title>
+  <meta>
+    <meta-item key="Conteúdo">Variância de somas, Markov e Chebyshev, Lei dos Grandes Números, distribuição normal e Teorema Central do Limite</meta-item>
+    <meta-item key="Referência"><link to="https://pages.stat.wisc.edu/~shao/stat610/Casella_Berger_Statistical_Inference.pdf">Casella e Berger, Statistical Inference, 2ª edição</link></meta-item>
+  </meta>
+  <intro>
+    Treze exercícios sobre as duas aulas de Lei dos Grandes Números e Teorema Central do Limite.
+  </intro>
+  Justifique os cálculos e explicite as hipóteses utilizadas, principalmente a independência.
+  Todas as questões são próprias. Quando precisar de valores da normal padrão, use a tabela abaixo.
+  As questões 8 e 13 são opcionais: a 8 usa integrais e a 13 usa a função geradora de momentos.
+
+  <table numbered="false">
+    <header><column>$z$</column><column>1</column><column>1,5</column><column>1,645</column><column>1,65</column><column>1,96</column><column>2</column><column>2,03</column><column>2,5</column></header>
+    <row><column>$\Phi(z)$</column><column>0,8413</column><column>0,9332</column><column>0,9500</column><column>0,9505</column><column>0,9750</column><column>0,9772</column><column>0,9788</column><column>0,9938</column></row>
+  </table>
+
+  <section id="questoes" numbered="false">
+    <title>Questões</title>
+
+    <exercise id="q1" num="1">
+      <title>Variância de combinações</title>
+      <meta><meta-item key="Base">Questão própria; aula 1, revisão de variância</meta-item></meta>
+      Sejam $X$ e $Y$ independentes, com $\mathrm{Var}(X)=4$ e $\mathrm{Var}(Y)=9$.
+      <list marker="a">
+        <item>Calcule $\mathrm{Var}(X+Y)$, $\mathrm{Var}(X-Y)$ e $\mathrm{Var}(2X-3Y+5)$.</item>
+        <item>Calcule $\mathrm{Var}(X+X)$ e compare com $\mathrm{Var}(X+X')$, em que $X'$ é
+          independente de $X$ e tem a mesma distribuição. Explique a diferença.</item>
+      </list>
+    </exercise>
+
+    <exercise id="q2" num="2">
+      <title>A média de vários dados</title>
+      <meta><meta-item key="Base">Questão própria; aula 1, média amostral</meta-item></meta>
+      Lançam-se $n$ dados honestos independentes e $\bar X_n$ é a média dos resultados.
+      <list marker="a">
+        <item>Calcule $\mathbb E[\bar X_n]$ e $\mathrm{Var}(\bar X_n)$ em função de $n$.</item>
+        <item>Calcule o desvio-padrão de $\bar X_n$ para $n=10$ e $n=100$.</item>
+        <item>Qual o menor $n$ para o qual o desvio-padrão de $\bar X_n$ é no máximo $0{,}1$?</item>
+      </list>
+    </exercise>
+
+    <exercise id="q3" num="3">
+      <title>Quando Markov é exata</title>
+      <meta><meta-item key="Base">Questão própria; aula 1, desigualdade de Markov</meta-item></meta>
+      Seja $X\ge0$ com $\mathbb E[X]=2$.
+      <list marker="a">
+        <item>Use a desigualdade de Markov para limitar $P(X\ge10)$.</item>
+        <item>Encontre uma variável $X\ge0$ com $\mathbb E[X]=2$ e $P(X\ge10)$ igual à cota do item anterior.
+          Sugestão: $X$ assume só os valores $0$ e $10$.</item>
+        <item>Mostre que a cota de Markov não diz nada quando $a\le\mathbb E[X]$.</item>
+      </list>
+    </exercise>
+
+    <exercise id="q4" num="4">
+      <title>Chebyshev contra a conta exata</title>
+      <meta><meta-item key="Base">Questão própria; aula 1, desigualdade de Chebyshev</meta-item></meta>
+      Seja $X\sim\mathrm{Bin}(4,\tfrac12)$.
+      <list marker="a">
+        <item>Calcule $\mathbb E[X]$ e $\mathrm{Var}(X)$.</item>
+        <item>Use Chebyshev para limitar $P(|X-2|\ge2)$.</item>
+        <item>Calcule $P(|X-2|\ge2)$ exatamente e compare com a cota.</item>
+      </list>
+    </exercise>
+
+    <exercise id="q5" num="5">
+      <title>Quantas peças inspecionar</title>
+      <meta><meta-item key="Base">Questão própria; aula 1, Lei dos Grandes Números</meta-item></meta>
+      Uma fábrica quer estimar a proporção desconhecida $p$ de peças defeituosas. Ela inspeciona $n$
+      peças, independentes, e usa a proporção $\hat p$ de defeituosas na amostra.
+      <list marker="a">
+        <item>Escreva $\hat p$ como média de variáveis de Bernoulli e calcule $\mathbb E[\hat p]$ e $\mathrm{Var}(\hat p)$.</item>
+        <item>Mostre que $p(1-p)\le\tfrac14$ para todo $p\in[0,1]$.</item>
+        <item>Use Chebyshev para encontrar um $n$ que garanta $P(|\hat p-p|\ge0{,}05)\le0{,}1$ qualquer que seja $p$.</item>
+      </list>
+    </exercise>
+
+    <exercise id="q6" num="6">
+      <title>A simetria da normal</title>
+      <meta><meta-item key="Base">Questão própria; aula 1, distribuição normal</meta-item></meta>
+      Seja $Z\sim N(0,1)$, com densidade $\varphi(z)=\frac{1}{\sqrt{2\pi}}e^{-z^2/2}$ e CDF $\Phi$.
+      <list marker="a">
+        <item>Mostre que $\varphi(-z)=\varphi(z)$ e conclua, por uma mudança de variável, que $\Phi(-z)=1-\Phi(z)$.</item>
+        <item>Mostre que $P(|Z|\le z)=2\Phi(z)-1$ para $z\ge0$ e calcule $P(|Z|\le1{,}96)$.</item>
+      </list>
+    </exercise>
+
+    <exercise id="q7" num="7">
+      <title>Padronização</title>
+      <meta><meta-item key="Base">Questão própria; aula 1, padronização</meta-item></meta>
+      Seja $X=\mu+\sigma Z$, com $Z\sim N(0,1)$ e $\sigma>0$.
+      <list marker="a">
+        <item>Mostre que $P(a\le X\le b)=\Phi\big(\frac{b-\mu}{\sigma}\big)-\Phi\big(\frac{a-\mu}{\sigma}\big)$.</item>
+        <item>Suponha que as notas de uma prova sigam o modelo $N(60,\,15^2)$. Que fração dos alunos tira mais de 90?
+          E entre 45 e 75?</item>
+      </list>
+    </exercise>
+
+    <exercise id="q8" num="8">
+      <title>Média e variância da normal padrão (opcional)</title>
+      <meta><meta-item key="Base">Questão própria; aula 1, argumento de simetria</meta-item></meta>
+      Seja $Z\sim N(0,1)$.
+      <list marker="a">
+        <item>Calcule $\int_0^\infty z\varphi(z)\,dz$ e use a simetria para concluir que $\mathbb E[Z]=0$.</item>
+        <item>Observe que $\frac{d}{dz}\big(-\varphi(z)\big)=z\varphi(z)$. Use integração por partes
+          em $\int z\cdot z\varphi(z)\,dz$ para mostrar que $\mathrm{Var}(Z)=1$, admitindo $\int\varphi=1$.</item>
+      </list>
+    </exercise>
+
+    <exercise id="q9" num="9">
+      <title>Soma de 50 dados</title>
+      <meta><meta-item key="Base">Questão própria; aula 2, Teorema Central do Limite</meta-item></meta>
+      Lançam-se 50 dados honestos independentes e $S$ é a soma.
+      <list marker="a">
+        <item>Calcule $\mathbb E[S]$ e o desvio-padrão de $S$.</item>
+        <item>Use o TCL, com correção de continuidade, para aproximar $P(S\ge200)$.</item>
+        <item>Explique por que a correção de continuidade usa $199{,}5$ e não $200$.</item>
+      </list>
+    </exercise>
+
+    <exercise id="q10" num="10">
+      <title>Lendo uma pesquisa</title>
+      <meta><meta-item key="Base">Questão própria; aula 2, margem de erro</meta-item></meta>
+      Uma pesquisa sorteia 1.600 eleitores e encontra 54% de intenção de voto em um candidato.
+      <list marker="a">
+        <item>Calcule a margem de erro de 95% pela fórmula $0{,}98/\sqrt n$ vista em aula e justifique de onde ela vem.</item>
+        <item>Com essa margem, dá para afirmar que o candidato tem mais de 50%? Explique.</item>
+        <item>Quantas pessoas seriam necessárias para uma margem de 1,5 ponto percentual?</item>
+        <item>Por que a resposta não depende do número de eleitores do país?</item>
+      </list>
+    </exercise>
+
+    <exercise id="q11" num="11">
+      <title>Overbooking no hotel</title>
+      <meta><meta-item key="Base">Questão própria; aula 2, aplicação do TCL</meta-item></meta>
+      Um hotel tem 100 quartos. Cada reserva aparece com probabilidade $0{,}9$, independentemente das outras.
+      O hotel aceita $N$ reservas.
+      <list marker="a">
+        <item>Seja $X$ o número de reservas que aparecem. Qual a distribuição de $X$? Calcule $\mathbb E[X]$ e $\mathrm{Var}(X)$.</item>
+        <item>Use o TCL, com correção de continuidade, para aproximar a probabilidade de faltar quarto quando $N=105$.</item>
+        <item>Qual o maior $N$ para o qual essa probabilidade aproximada fica abaixo de 5%? Teste valores de $N$ perto de 105.</item>
+        <item>Dê um motivo para a hipótese de independência não valer na prática.</item>
+      </list>
+    </exercise>
+
+    <exercise id="q12" num="12">
+      <title>Onde o TCL não se aplica</title>
+      <meta><meta-item key="Base">Questão própria; aula 2, hipóteses do TCL</meta-item></meta>
+      Para cada situação, diga qual hipótese do TCL falha e o que acontece com a média.
+      <list marker="a">
+        <item>$X_1$ é um dado honesto e $X_2=X_3=\dots=X_n=X_1$. Qual a distribuição de $\bar X_n$?
+          Ela se concentra em $3{,}5$ quando $n$ cresce?</item>
+        <item>Uma pesquisa entrevista 2.000 pessoas, todas seguidoras do mesmo perfil numa rede social.</item>
+      </list>
+    </exercise>
+
+    <exercise id="q13" num="13">
+      <title>O TCL para somas de ±1 (opcional)</title>
+      <meta><meta-item key="Base">Questão própria; aula 2, ideia da prova</meta-item></meta>
+      Sejam $Y_1,Y_2,\dots$ independentes com $P(Y_i=1)=P(Y_i=-1)=\tfrac12$ e $Z_n=(Y_1+\dots+Y_n)/\sqrt n$.
+      <list marker="a">
+        <item>Mostre que $\mathbb E[Y_i]=0$, $\mathrm{Var}(Y_i)=1$ e $M_{Y_i}(s)=\mathbb E[e^{sY_i}]=\cosh s=\frac{e^s+e^{-s}}{2}$.</item>
+        <item>Mostre que $M_{Z_n}(t)=\big(\cosh(t/\sqrt n)\big)^n$.</item>
+        <item>Usando $\cosh x\approx1+\frac{x^2}{2}$ para $x$ pequeno, explique por que $M_{Z_n}(t)\to e^{t^2/2}$.
+          Calcule $M_{Z_n}(2)$ para $n=1$ e $n=100$ e compare com $e^2\approx7{,}39$.</item>
+      </list>
+    </exercise>
+  </section>
+</document>

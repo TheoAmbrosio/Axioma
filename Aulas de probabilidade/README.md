@@ -33,3 +33,7 @@ Para recompilar a partir desta pasta:
 delta.cmd build 'lista de exercicios/lista_exercicios_1_1_a_1_3.dlt' -o 'lista de exercicios/lista_exercicios_1_1_a_1_3.html'
 delta.cmd build 'lista de exercicios/lista_exercicios_1_4_a_esperanca_variancia.dlt' -o 'lista de exercicios/lista_exercicios_1_4_a_esperanca_variancia.html'
 ```
+
+## Próximo
+
+- [Aulas de estatística: LGN e TCL](../Aulas%20de%20estat%C3%ADstica/).
